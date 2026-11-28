@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAREERVERSE — Tamil Nadu Mega Job Exhibition 2026</title>
+  <meta
+    name="description"
+    content="Interactive company-by-company job exhibition showcase for CAREERVERSE – Tamil Nadu Mega Job Exhibition 2026."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-active-industry="Manufacturing">
+  <!-- Top Fixed Exhibition Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="2" />
+          <path d="M11 23V13L18 9L25 13V23L18 27L11 23Z" stroke="currentColor" stroke-width="2" />
+          <circle cx="18" cy="18" r="3" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">CAREERVERSE</span>
+        <span class="brand-subtitle">Tamil Nadu Mega Job Exhibition 2026</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls" role="search" aria-label="Filter and find companies">
+      <label class="search-box" for="searchInput">
+        <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search company, role, skill, city..."
+          autocomplete="off"
+          aria-label="Search companies, roles, or locations"
+        />
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </label>
+
+      <div class="filter-group">
+        <select id="industryFilter" aria-label="Filter by industry sector">
+          <option value="ALL">All Industries</option>
+        </select>
+
+        <select id="locationFilter" aria-label="Filter by job location">
+          <option value="ALL">All Locations</option>
+        </select>
+
+        <select id="quickSelect" aria-label="Quick navigate to a company">
+          <option value="">Jump to Company...</option>
+        </select>
+      </div>
+
+      <button id="directoryBtn" class="btn-outline" type="button" title="Browse all companies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Directory</span>
+      </button>
+
+      <button id="resetFiltersBtn" class="btn-reset hidden" type="button" title="Reset search and filters">
+        Reset
+      </button>
+    </div>
+
+    <button id="mobileFiltersToggle" class="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="mobileFilterSheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 6h16M7 12h10M10 18h4" />
+      </svg>
+      <span>Filter</span>
+      <span id="activeFilterDot" class="filter-dot hidden"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Filter Sheet -->
+  <div id="mobileFilterSheet" class="mobile-filter-sheet" hidden>
+    <div class="mobile-sheet-inner">
+      <div class="mobile-sheet-header">
+        <strong>Find Companies</strong>
+        <button id="closeMobileFiltersBtn" type="button" class="icon-btn" aria-label="Close filters">&times;</button>
+      </div>
+      <input
+        id="mobileSearchInput"
+        type="search"
+        placeholder="Search company, role, city..."
+        autocomplete="off"
+        aria-label="Mobile search"
+      />
+      <select id="mobileIndustryFilter" aria-label="Mobile industry filter">
+        <option value="ALL">All Industries</option>
+      </select>
+      <select id="mobileLocationFilter" aria-label="Mobile location filter">
+        <option value="ALL">All Locations</option>
+      </select>
+      <select id="mobileQuickSelect" aria-label="Mobile jump to company">
+        <option value="">Jump to Company...</option>
+      </select>
+      <div class="mobile-sheet-actions">
+        <button id="mobileDirectoryBtn" type="button" class="btn-outline">Open Directory</button>
+        <button id="mobileResetBtn" type="button" class="btn-reset">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Presentation Stage -->
+  <main class="stage" id="presentationStage" aria-live="polite">
+    <!-- Top Progress Bar -->
+    <div class="progress-track" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <!-- Side Arrow Controls (Desktop) -->
+    <button id="prevEdgeBtn" class="edge-nav edge-prev" type="button" aria-label="Previous company">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+
+    <button id="nextEdgeBtn" class="edge-nav edge-next" type="button" aria-label="Next company">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+
+    <!-- Horizontal Slides Viewport -->
+    <div class="slides-viewport" id="slidesViewport">
+      <div class="slides-track" id="slidesTrack"></div>
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="empty-state hidden" role="status">
+      <div class="empty-card">
+        <div class="empty-icon" aria-hidden="true">0</div>
+        <h2>No Matching Companies Found</h2>
+        <p>No participating exhibitors match your current search or filter criteria.</p>
+        <button id="emptyResetBtn" type="button" class="btn-primary">Show All Companies</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Exhibition Control Dock -->
+  <footer class="bottom-dock">
+    <div class="dock-left">
+      <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <span>Previous</span>
+      </button>
+      <button id="nextBtn" class="nav-btn nav-btn-primary" type="button" aria-label="Next slide">
+        <span>Next</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="dock-center">
+      <button id="counterTrigger" class="slide-counter" type="button" title="Open company directory">
+        <span id="counterCurrent" class="counter-num">01</span>
+        <span class="counter-sep">/</span>
+        <span id="counterTotal" class="counter-total">00</span>
+      </button>
+      <div class="dock-meta">
+        <span id="dockIndustryLabel" class="dock-industry">Manufacturing</span>
+        <span class="dock-dot" aria-hidden="true">•</span>
+        <span id="dockVacancySummary" class="dock-vacancies">Loading exhibition details...</span>
+      </div>
+    </div>
+
+    <div class="dock-right">
+      <span class="shortcut-pill" title="Use Left and Right arrow keys to navigate slides">
+        <kbd>←</kbd><kbd>→</kbd> Slide &nbsp;•&nbsp; Swipe on mobile
+      </span>
+    </div>
+  </footer>
+
+  <!-- Company Directory / Quick Navigation Modal -->
+  <div id="directoryModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="directoryTitle">
+    <div class="modal-panel directory-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">EXHIBITION DIRECTORY</span>
+          <h2 id="directoryTitle">Participating Companies (<span id="dirCount">0</span>)</h2>
+        </div>
+        <button id="closeDirectoryBtn" class="icon-btn" type="button" aria-label="Close directory">&times;</button>
+      </div>
+      <div class="directory-toolbar">
+        <input
+          id="directorySearchInput"
+          type="search"
+          placeholder="Filter directory by company, role, or city..."
+          autocomplete="off"
+        />
+        <span id="directoryStats" class="directory-stats"></span>
+      </div>
+      <div id="directoryGrid" class="directory-grid"></div>
+    </div>
+  </div>
+
+  <!-- Company Full Brief Modal -->
+  <div id="detailModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-panel detail-panel">
+      <div class="modal-header">
+        <div>
+          <span id="detailBooth" class="modal-eyebrow">BOOTH CV-001</span>
+          <h2 id="detailTitle">Company Name</h2>
+        </div>
+        <button id="closeDetailBtn" class="icon-btn" type="button" aria-label="Close company brief">&times;</button>
+      </div>
+      <div id="detailBody" class="detail-body"></div>
+      <div class="modal-footer">
+        <button id="copyBriefBtn" type="button" class="btn-outline">Copy Company Brief</button>
+        <button id="closeDetailDoneBtn" type="button" class="btn-primary">Back to Slide</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="companies.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
